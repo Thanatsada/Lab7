@@ -1,6 +1,35 @@
 #include <iostream>
-
+#define _USE_MATH_DEFINES
+#include <cmath>
 using namespace std;
+
+double deg2rad(double x){
+    return ( M_PI / 180.0 ) * x ;
+}
+
+double rad2deg(double x){
+    return ( 180.0 / M_PI ) * x ;
+}
+
+double findXComponent(double L1,double L2,double A1,double A2){
+    return L1 * cos(A1) + L2 * cos(A2) ;
+
+}
+
+double findYComponent(double L1,double L2,double A1,double A2){
+    return L1 * sin(A1) + L2 * sin(A2) ;
+
+}
+double pythagoras(double X,double Y){
+    return sqrt(pow(X,2) + pow(Y,2));
+}
+
+void showResult(double L,double A){
+    cout << "%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%" << "\n";
+    cout << "Length of the resultant vector = " << L << "\n";
+    cout << "Direction of the resultant vector (deg) = " << A << "\n";
+    cout << "%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%" ;
+}
 
 int main(){
     double l1,l2,a1,a2,xcomp,ycomp,result_vec_length,result_vec_direction;
